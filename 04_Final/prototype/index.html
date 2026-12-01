@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classroom Interaction System</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- S1: role selection -->
+  <section id="view-role" class="view active">
+    <div class="center">
+      <h1>Classroom Interaction System</h1>
+      <p class="sub">University Mathematics &middot; smart classroom demo</p>
+      <div class="role-grid">
+        <button id="btn-lecturer" class="role-btn">&#128393;&#65039; Lecturer</button>
+        <button id="btn-student" class="role-btn">&#127891; Student</button>
+      </div>
+      <p class="hint">Open this page in <b>two windows</b>: choose Lecturer in one, Student in the other.</p>
+    </div>
+  </section>
+
+  <!-- Lecturer views: S2 console + S3 dashboard -->
+  <section id="view-lecturer" class="view">
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-brand">CIS <span>Lecturer</span></div>
+        <nav class="sidebar-nav">
+          <button id="nav-console" class="side-btn active">Session Console</button>
+          <button id="nav-dashboard" class="side-btn">Risk Dashboard</button>
+        </nav>
+        <button id="btn-reset" class="side-btn danger">Reset demo</button>
+      </aside>
+      <main class="main">
+        <div id="lecturer-console" class="panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Session</h2>
+          <p id="session-status" class="sub">No active session</p>
+          <label>Topic
+            <input id="session-topic" placeholder="e.g. Week 9 &mdash; Integration">
+          </label>
+          <button id="btn-start" class="primary">Start check-in</button>
+          <button id="btn-end" class="secondary hidden">End session</button>
+        </div>
+        <div class="card">
+          <h2>Dynamic check-in code</h2>
+          <div id="code-display" class="code">&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;</div>
+          <p id="code-timer" class="sub" style="text-align:center">&mdash;</p>
+          <p class="hint" style="text-align:center">Rotates every 30 s &middot; 10 s grace</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Live attendance <span id="att-count" class="badge">0</span></h2>
+        <button id="btn-export-att" class="secondary" style="margin-bottom:10px">Export attendance CSV</button>
+        <ul id="att-list" class="chips"><li style="background:#f1f5f9;color:var(--muted);border-color:var(--border)">No check-ins yet</li></ul>
+      </div>
+
+      <div class="card">
+        <h2>Live quiz</h2>
+        <div class="grid-2">
+          <div>
+            <select id="q-select"></select>
+            <button id="btn-launch" class="primary">Launch question</button>
+            <button id="btn-close-q" class="secondary hidden">Close question</button>
+          </div>
+          <div>
+            <p id="q-current" class="sub">No question live</p>
+            <div id="answer-dist"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="lecturer-dashboard" class="panel">
+      <div class="card">
+        <h2>Class risk dashboard</h2>
+        <p class="sub">Score = 40&times;(1&minus;attendance) + 35&times;(1&minus;accuracy) + 25&times;(1&minus;participation)</p>
+        <button id="btn-export-dash" class="secondary" style="margin-bottom:10px">Export CSV</button>
+        <table id="risk-table">
+          <thead>
+            <tr><th>Student</th><th>Attendance</th><th>Accuracy</th><th>Participation</th><th>Score</th><th>Band</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- Student views: sign-in + S4 check-in + S5 quiz + S6 progress -->
+  <section id="view-student" class="view">
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-brand">CIS <span>Student</span></div>
+        <div id="student-who" class="sidebar-who">Not signed in</div>
+      </aside>
+      <main class="main">
+        <div class="card" id="student-signin">
+      <h2>Sign in</h2>
+      <div class="grid-2">
+        <label>Name
+          <input id="name-input" placeholder="e.g. Student A">
+        </label>
+        <label>Student ID (7 digits)
+          <input id="sid-input" maxlength="7" inputmode="numeric" placeholder="e.g. 2410031">
+        </label>
+      </div>
+      <button id="btn-signin" class="primary">Sign in</button>
+      <p id="signin-feedback" class="sub" style="margin-top:8px"></p>
+      <details class="hint">
+        <summary>Demo accounts (32)</summary>
+        Student A = 2410031 &middot; Student B = 2410074 &middot; Student C = 2410119 &hellip;<br>
+        (32 demo students &mdash; full list in README.md)
+      </details>
+    </div>
+
+    <div id="student-main" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Check in</h2>
+          <div class="code-boxes" id="code-boxes">
+            <input class="code-box" maxlength="1" inputmode="numeric" autocomplete="off">
+            <input class="code-box" maxlength="1" inputmode="numeric" autocomplete="off">
+            <input class="code-box" maxlength="1" inputmode="numeric" autocomplete="off">
+            <input class="code-box" maxlength="1" inputmode="numeric" autocomplete="off">
+            <input class="code-box" maxlength="1" inputmode="numeric" autocomplete="off">
+            <input class="code-box" maxlength="1" inputmode="numeric" autocomplete="off">
+          </div>
+          <button id="btn-checkin" class="primary" style="width:100%">Check in</button>
+          <p id="checkin-feedback" class="sub" style="margin-top:10px"></p>
+        </div>
+
+        <div class="card">
+          <h2>My progress</h2>
+          <div id="progress-body"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Live quiz</h2>
+        <div id="quiz-body"><p class="sub">Waiting for the lecturer to launch a question&hellip;</p></div>
+      </div>
+    </div>
+      </main>
+    </div>
+  </section>
+
+  <script src="js/seed-data.js"></script>
+  <script src="js/algorithms/checkin-code.js"></script>
+  <script src="js/algorithms/answer-judge.js"></script>
+  <script src="js/algorithms/risk-score.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
